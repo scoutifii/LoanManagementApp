@@ -1,2554 +1,1542 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Uganda Loan Manager - Clean Version</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPESY Cargo & Logistics - Import from China to Uganda</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         :root {
-            --primary: #1e3c72;
-            --primary-dark: #0f2b4f;
-            --primary-light: #2a5298;
-            --secondary: #25D366;
-            --success: #4CAF50;
-            --danger: #f44336;
-            --warning: #ff9800;
-            --info: #2196F3;
-            --light: #f5f5f5;
-            --dark: #333;
-            --gray: #666;
-            --border: #e0e0e0;
+            --primary-color: #0056b3;
+            --secondary-color: #ffc107;
+            --accent-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
         }
-
+        
         body {
-            background: #f0f2f5;
-            min-height: 100vh;
-            font-size: 14px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
         }
-
-        /* App Container - Mobile First */
-        .app-container {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Mobile Header */
-        .mobile-header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8)), 
+                        url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
             color: white;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 5rem 0;
+            position: relative;
         }
-
-        .menu-toggle {
-            background: none;
+        
+        .flag-icon {
+            font-size: 2rem;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+        
+        .service-card {
             border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-item {
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-icon {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        .cta-section {
+            background-color: var(--primary-color);
             color: white;
-            font-size: 24px;
-            cursor: pointer;
-            padding: 5px;
-            width: 40px;
-            height: 40px;
+            padding: 3rem 0;
+            border-radius: 10px;
+        }
+        
+        .contact-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
         }
-
-        .mobile-header h2 {
-            font-size: 1.2em;
-            font-weight: 500;
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
         }
-
-        .user-badge {
-            background: rgba(255,255,255,0.2);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
+        
+        .nav-pills .nav-link {
+            color: var(--primary-color);
         }
-
-        /* Side Menu - Hidden by default on mobile */
-        .side-menu {
-            position: fixed;
-            top: 0;
-            left: -85%;
-            width: 85%;
-            max-width: 300px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+        
+        footer {
+            background-color: var(--dark-color);
             color: white;
-            transition: left 0.3s ease;
-            z-index: 1000;
-            overflow-y: auto;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+            padding: 2rem 0;
         }
-
-        .side-menu.open {
-            left: 0;
+        
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s ease;
         }
-
-        .menu-header {
-            padding: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+        
+        .social-icon:hover {
+            color: var(--secondary-color);
         }
-
-        .menu-header h3 {
-            font-size: 1.2em;
-            margin-bottom: 5px;
-        }
-
-        .menu-header p {
-            font-size: 0.9em;
-            opacity: 0.8;
-        }
-
-        .branch-info {
-            padding: 15px 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .branch-info label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 0.9em;
-            opacity: 0.9;
-        }
-
-        .branch-info select {
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            border: none;
-            background: white;
-            color: var(--dark);
-            font-size: 0.95em;
-        }
-
-        .nav-menu {
-            padding: 15px;
-        }
-
-        .nav-item {
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            padding: 14px 16px;
-            margin: 4px 0;
-            border-radius: 8px;
+            justify-content: center;
+            font-size: 1.5rem;
             cursor: pointer;
-            transition: background 0.3s;
-            gap: 15px;
-        }
-
-        .nav-item:hover {
-            background: rgba(255,255,255,0.1);
-        }
-
-        .nav-item.active {
-            background: rgba(255,255,255,0.2);
-            border-left: 4px solid var(--secondary);
-        }
-
-        .nav-item i {
-            font-size: 1.3em;
-            width: 28px;
-        }
-
-        .menu-footer {
-            padding: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.85em;
-            opacity: 0.7;
-            text-align: center;
-        }
-
-        /* Overlay */
-        .menu-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
             z-index: 999;
         }
-
-        .menu-overlay.show {
-            display: block;
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
         }
 
-        /* Main Content */
-        .main-content {
-            flex: 1;
+        /* Improved styles for image carousel */
+        .carousel-item img {
+            height: 500px;
+            width: 100%;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .carousel-item img:hover {
+            transform: scale(1.02);
+        }
+        
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
             padding: 15px;
-            padding-bottom: 70px;
-            overflow-y: auto;
         }
 
-        /* Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-            z-index: 90;
-        }
-
-        .nav-item-bottom {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 6px 0;
-            color: var(--gray);
-            font-size: 0.7em;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-
-        .nav-item-bottom i {
-            font-size: 1.5em;
-            margin-bottom: 3px;
-        }
-
-        .nav-item-bottom.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .nav-item-bottom span {
-            font-size: 0.7em;
-        }
-
-        /* Top Bar */
-        .top-bar {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-
-        .page-title h1 {
-            font-size: 1.5em;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-
-        .page-title p {
-            color: var(--gray);
-            font-size: 0.9em;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .search-box input {
-            flex: 1;
-            padding: 10px 12px;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95em;
-        }
-
-        .search-box button {
-            padding: 10px 16px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95em;
-            cursor: pointer;
-        }
-
-        /* Dashboard Cards */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            cursor: pointer;
-        }
-
-        .card h3 {
-            font-size: 0.85em;
-            color: var(--gray);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .card-value {
-            font-size: 1.3em;
-            font-weight: bold;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-
-        .card-sub {
-            color: var(--success);
-            font-size: 0.8em;
-        }
-
-        /* Tabs */
-        .tabs-container {
-            background: white;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 16px;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            white-space: nowrap;
-            padding-bottom: 8px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .tab {
-            padding: 8px 16px;
-            border-radius: 20px;
-            background: var(--light);
-            color: var(--gray);
-            font-size: 0.9em;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .tab.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Tables - Horizontal Scroll */
-        .table-container {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            overflow-x: auto;
-            margin-bottom: 16px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 500px;
-        }
-
-        th {
-            text-align: left;
-            padding: 12px 8px;
-            background: #f8f9fa;
-            color: var(--gray);
-            font-weight: 600;
-            font-size: 0.85em;
-        }
-
-        td {
-            padding: 12px 8px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.9em;
-        }
-
-        /* Forms */
-        .form-container {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            color: var(--gray);
-            font-weight: 500;
-            font-size: 0.9em;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 1em;
-            background: white;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 12px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            margin-bottom: 8px;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #3d8b40;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .btn-danger:hover {
-            background: #d32f2f;
-        }
-
-        .btn-warning {
-            background: var(--warning);
-            color: white;
-        }
-
-        .btn-warning:hover {
-            background: #f57c00;
-        }
-
-        .btn-whatsapp {
-            background: var(--secondary);
-            color: white;
-        }
-
-        .btn-whatsapp:hover {
-            background: #128C7E;
-        }
-
-        .btn-small {
-            padding: 6px 12px;
-            font-size: 0.85em;
-            width: auto;
-            display: inline-block;
-            margin-right: 5px;
-            margin-bottom: 5px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        /* Status Badges */
-        .status-badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.75em;
-            font-weight: 500;
-            display: inline-block;
-        }
-
-        .status-pending { background: #fff3e0; color: var(--warning); }
-        .status-approved { background: #e8f5e8; color: var(--success); }
-        .status-rejected { background: #ffebee; color: var(--danger); }
-        .status-cancelled { background: #ffcdd2; color: #b71c1c; }
-        .status-paid { background: #e8f5e8; color: var(--success); }
-        .status-overdue { background: #ffebee; color: var(--danger); }
-        .status-active { background: #e3f2fd; color: var(--info); }
-
-        /* Camera/Upload Button */
-        .camera-btn {
-            background: var(--info);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            width: 100%;
-            font-size: 1em;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .camera-btn:hover {
-            background: #1976D2;
-        }
-
-        .image-preview {
+        /* Modal for zoomed images */
+        .modal-img {
             max-width: 100%;
-            max-height: 200px;
-            margin-top: 15px;
-            border-radius: 8px;
-            display: none;
-            border: 2px solid var(--border);
+            max-height: 80vh;
         }
 
-        .image-preview.show {
-            display: block;
+        .logo-img {
+            height: 80px;
+            margin-right: 5px;
         }
 
-        /* Modals */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
+        .business-solutions {
+            background-color: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .solution-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .solution-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Gallery styles */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 250px;
+        }
+
+        .gallery-item img {
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 2000;
-            overflow-y: auto;
-        }
-
-        .modal-content {
-            background: white;
-            width: 90%;
-            margin: 20px auto;
-            padding: 20px;
-            border-radius: 15px;
-            max-width: 600px;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .close {
-            font-size: 28px;
+            object-fit: cover;
             cursor: pointer;
-            color: var(--gray);
+            transition: transform 0.3s ease;
         }
 
-        .close:hover {
-            color: var(--danger);
+        .gallery-item:hover img {
+            transform: scale(1.05);
         }
 
-        /* Notifications */
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 8px;
-            color: white;
-            z-index: 3000;
-            animation: slideIn 0.3s ease;
-            max-width: 90%;
-        }
+        .world-times {
+    font-size: 0.95rem;
+    }
+.time-display {
+    font-family: 'Courier New', monospace;
+    color: var(--primary-color);
+    font-weight: bold;
+}
 
-        .notification.success { background: var(--success); }
-        .notification.error { background: var(--danger); }
-        .notification.info { background: var(--info); }
+    .floating-image {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  cursor: move;
+  transition: transform 0.2s;
+  width: 200px; /* Adjust size as needed */
+  height: 200px;
+}
 
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
+.floating-image:hover {
+  transform: scale(2.1);
+}
 
-        /* Loading */
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: var(--gray);
-        }
+.floating-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none; /* Makes dragging smoother */
+}
 
-        /* Desktop Styles */
-        @media (min-width: 768px) {
-            .mobile-header {
-                display: none;
-            }
 
-            .bottom-nav {
-                display: none;
-            }
-
-            .app-container {
-                flex-direction: row;
-            }
-
-            .side-menu {
-                position: relative;
-                left: 0;
-                width: 260px;
-                max-width: none;
-                height: 100vh;
-            }
-
-            .main-content {
-                flex: 1;
-                padding: 20px;
-                padding-bottom: 20px;
-                overflow-y: auto;
-                height: 100vh;
-            }
-
-            .dashboard-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .form-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .btn {
-                width: auto;
-                display: inline-block;
-            }
-        }
-
-        /* Helper Classes */
-        .text-center { text-align: center; }
-        .mt-20 { margin-top: 20px; }
-        .mb-20 { margin-bottom: 20px; }
-        .hidden { display: none; }
-        .flex { display: flex; }
-        .flex-between { display: flex; justify-content: space-between; align-items: center; }
-        .gap-10 { gap: 10px; }
     </style>
 </head>
 <body>
-    <div class="app-container">
-        <!-- Mobile Header -->
-        <div class="mobile-header">
-            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-            <h2>UG Loan Manager</h2>
-            <span class="user-badge" id="mobileUserRole">Admin</span>
-        </div>
-
-        <!-- Side Menu -->
-        <div class="side-menu" id="sideMenu">
-            <div class="menu-header">
-                <h3 id="userName">Administrator</h3>
-                <p id="userBranch">Kampala Central</p>
-            </div>
-
-            <div class="branch-info">
-                <label>Current Branch:</label>
-                <select id="branchSelector" onchange="switchBranch()">
-                    <option value="1">Kampala Central</option>
-                    <option value="2">Jinja Branch</option>
-                    <option value="3">Gulu Branch</option>
-                </select>
-            </div>
-
-            <div class="nav-menu" id="navMenu">
-                <div class="nav-item active" onclick="switchTab('dashboard')">
-                    <i>📊</i> Dashboard
-                </div>
-                <div class="nav-item" onclick="switchTab('loans')">
-                    <i>💰</i> Loans
-                </div>
-                <div class="nav-item" onclick="switchTab('clients')">
-                    <i>👥</i> Clients
-                </div>
-                <div class="nav-item" onclick="switchTab('payments')">
-                    <i>💵</i> Payments
-                </div>
-                <div class="nav-item" onclick="switchTab('schedule')">
-                    <i>📅</i> Schedule
-                </div>
-                <div class="nav-item" onclick="switchTab('reconciliation')">
-                    <i>⚖️</i> Reconciliation
-                </div>
-                <div class="nav-item" onclick="switchTab('funds')">
-                    <i>💸</i> Fund Transfer
-                </div>
-                <div class="nav-item" onclick="switchTab('expenses')">
-                    <i>📝</i> Expenses
-                </div>
-                <div class="nav-item" onclick="switchTab('reports')">
-                    <i>📈</i> Reports
-                </div>
-                <div class="nav-item" onclick="switchTab('whatsapp')">
-                    <i>📱</i> WhatsApp
-                </div>
-                <div class="nav-item" onclick="switchTab('admin')">
-                    <i>⚙️</i> Admin
-                </div>
-            </div>
-
-            <div class="menu-footer">
-                <div>© 2024 UG Loan Manager</div>
-                <div style="font-size: 0.8em; margin-top: 5px;">Clean Version</div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/logo.jpg" alt="SPESY Logo" class="logo-img">
+                <span class="fw-bold">SPESY</span> Cargo & Logistics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#solutions">Business Solutions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">Why Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
             </div>
         </div>
+    </nav>
 
-        <!-- Menu Overlay -->
-        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-
-        <!-- Main Content -->
-        <div class="main-content" id="mainContent">
-            <div class="loading">Loading...</div>
-        </div>
-
-        <!-- Bottom Navigation -->
-        <div class="bottom-nav">
-            <div class="nav-item-bottom active" onclick="switchTab('dashboard')">
-                <i>📊</i>
-                <span>Home</span>
-            </div>
-            <div class="nav-item-bottom" onclick="switchTab('loans')">
-                <i>💰</i>
-                <span>Loans</span>
-            </div>
-            <div class="nav-item-bottom" onclick="switchTab('schedule')">
-                <i>📅</i>
-                <span>Schedule</span>
-            </div>
-            <div class="nav-item-bottom" onclick="switchTab('payments')">
-                <i>💵</i>
-                <span>Pay</span>
-            </div>
-            <div class="nav-item-bottom" onclick="toggleMenu()">
-                <i>☰</i>
-                <span>Menu</span>
+    <!-- Hero Section -->
+    <section class="hero-section text-center" id="home">
+        <div class="container">
+            <h2 class="mb-4">Connecting Uganda, China and East Africa with Seamless Logistics and Entrepreneurial Support</h2>
+            <p class="lead mb-5">SPESY Cargo & Logistics is your trusted partner for affordable, reliable shipping and business development services. From sourcing modern equipment for small-scale farmers and small enterprises to empowering young entrepreneurs with consultancy and incubation, we bridge global markets to foster economic growth. Explore our services and start your journey today!</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#contact" class="btn btn-warning btn-lg px-4">Contact Us Now</a>
+                <a href="#services" class="btn btn-outline-light btn-lg px-4">Our Services</a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Client Modal -->
-    <div id="clientModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Client Details</h2>
-                <span class="close" onclick="closeModal('clientModal')">&times;</span>
+    <!-- About Us Section -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Who We Are</h2>
+                <p class="lead text-muted">Transforming lives through logistics and entrepreneurship</p>
             </div>
-            <div id="clientDetails"></div>
-        </div>
-    </div>
-
-    <!-- Payment Modal -->
-    <div id="paymentModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Record Payment</h2>
-                <span class="close" onclick="closeModal('paymentModal')">&times;</span>
-            </div>
-            <div id="paymentDetails"></div>
-        </div>
-    </div>
-
-    <!-- User Modal -->
-    <div id="userModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>User Management</h2>
-                <span class="close" onclick="closeModal('userModal')">&times;</span>
-            </div>
-            <div id="userDetails"></div>
-        </div>
-    </div>
-
-    <script>
-        // ==================== DATA STRUCTURES ====================
-        // Initialize with empty arrays - NO PRELOADED DATA
-        let branches = [
-            { id: 1, name: 'Kampala Central', location: 'Kampala', cashBalance: 0, manager: 'John Mukasa' },
-            { id: 2, name: 'Jinja Branch', location: 'Jinja', cashBalance: 0, manager: 'Jane Smith' },
-            { id: 3, name: 'Gulu Branch', location: 'Gulu', cashBalance: 0, manager: 'John Okello' }
-        ];
-
-        let users = [
-            { id: 1, username: 'admin', password: 'admin123', name: 'Administrator', role: 'admin', branchId: null, status: 'active' },
-            { id: 2, username: 'kampala', password: 'kampala123', name: 'Kampala Officer', role: 'branch_manager', branchId: 1, status: 'active' },
-            { id: 3, username: 'jinja', password: 'jinja123', name: 'Jinja Officer', role: 'branch_officer', branchId: 2, status: 'active' },
-            { id: 4, username: 'gulu', password: 'gulu123', name: 'Gulu Officer', role: 'branch_officer', branchId: 3, status: 'active' }
-        ];
-
-        // All data arrays start empty
-        let clients = [];
-        let loanApplications = [];
-        let payments = [];
-        let paymentSchedules = [];
-        let expenses = [];
-        let fundTransfers = [];
-        let whatsappMessages = [];
-
-        // Current user and branch
-        let currentUser = users[0];
-        let currentBranch = branches[0];
-        let currentTab = 'dashboard';
-
-        const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        const INTEREST_RATES = [10, 15, 20, 'other'];
-        const ID_TYPES = ['nin', 'passport', 'village_card', 'drivers_license', 'other'];
-        const COLLATERAL_TYPES = [
-            'Land Title',
-            'Motor Vehicle',
-            'Motorcycle (Boda Boda)',
-            'House/Property',
-            'Business Stock',
-            'Electronics',
-            'Farming Equipment',
-            'Bank Guarantee',
-            'Group Guarantee',
-            'Salary Letter',
-            'Other'
-        ];
-
-        // ==================== UTILITY FUNCTIONS ====================
-        function toggleMenu() {
-            document.getElementById('sideMenu').classList.toggle('open');
-            document.getElementById('menuOverlay').classList.toggle('show');
-        }
-
-        function closeMenu() {
-            document.getElementById('sideMenu').classList.remove('open');
-            document.getElementById('menuOverlay').classList.remove('show');
-        }
-
-        function showNotification(message, type = 'success') {
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.textContent = message;
-            document.body.appendChild(notification);
             
-            setTimeout(() => {
-                notification.remove();
-            }, 3000);
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-
-        function formatCurrency(amount) {
-            return 'UGX ' + Number(amount).toLocaleString();
-        }
-
-        function formatDate(dateString) {
-            if (!dateString) return 'N/A';
-            return new Date(dateString).toLocaleDateString('en-UG');
-        }
-
-        function formatPhone(phone) {
-            let cleaned = phone.replace(/\D/g, '');
-            if (cleaned.startsWith('0')) {
-                cleaned = '256' + cleaned.substring(1);
-            }
-            return cleaned;
-        }
-
-        function generateAccountNumber(name, dob) {
-            const nameParts = name.trim().split(' ');
-            const firstName = nameParts[0] || '';
-            const lastName = nameParts[1] || '';
-            
-            const initials = (firstName.charAt(0) + (lastName.charAt(0) || '')).toUpperCase();
-            
-            if (dob) {
-                const year = new Date(dob).getFullYear().toString().slice(-2);
-                return initials + year + Math.floor(Math.random() * 900 + 100);
-            } else {
-                return initials + Math.floor(Math.random() * 9000 + 1000);
-            }
-        }
-
-        function saveToLocalStorage() {
-            localStorage.setItem('branches', JSON.stringify(branches));
-            localStorage.setItem('users', JSON.stringify(users));
-            localStorage.setItem('clients', JSON.stringify(clients));
-            localStorage.setItem('loanApplications', JSON.stringify(loanApplications));
-            localStorage.setItem('payments', JSON.stringify(payments));
-            localStorage.setItem('paymentSchedules', JSON.stringify(paymentSchedules));
-            localStorage.setItem('expenses', JSON.stringify(expenses));
-            localStorage.setItem('fundTransfers', JSON.stringify(fundTransfers));
-            localStorage.setItem('whatsappMessages', JSON.stringify(whatsappMessages));
-        }
-
-        function loadFromLocalStorage() {
-            const savedBranches = localStorage.getItem('branches');
-            const savedUsers = localStorage.getItem('users');
-            const savedClients = localStorage.getItem('clients');
-            const savedLoans = localStorage.getItem('loanApplications');
-            const savedPayments = localStorage.getItem('payments');
-            const savedSchedules = localStorage.getItem('paymentSchedules');
-            const savedExpenses = localStorage.getItem('expenses');
-            const savedTransfers = localStorage.getItem('fundTransfers');
-            const savedMessages = localStorage.getItem('whatsappMessages');
-            
-            if (savedBranches) branches = JSON.parse(savedBranches);
-            if (savedUsers) users = JSON.parse(savedUsers);
-            if (savedClients) clients = JSON.parse(savedClients);
-            if (savedLoans) loanApplications = JSON.parse(savedLoans);
-            if (savedPayments) payments = JSON.parse(savedPayments);
-            if (savedSchedules) paymentSchedules = JSON.parse(savedSchedules);
-            if (savedExpenses) expenses = JSON.parse(savedExpenses);
-            if (savedTransfers) fundTransfers = JSON.parse(savedTransfers);
-            if (savedMessages) whatsappMessages = JSON.parse(savedMessages);
-        }
-
-        function generatePaymentSchedule(loan) {
-            let dueDate = new Date(loan.approved_date || loan.created_at);
-            const totalWeeks = loan.period_months * 4;
-            const paymentCount = loan.frequency === 'weekly' ? totalWeeks : Math.ceil(totalWeeks / 2);
-            const paymentAmount = Math.ceil(loan.total_amount / paymentCount);
-
-            for (let i = 0; i < paymentCount; i++) {
-                if (loan.frequency === 'weekly') {
-                    dueDate.setDate(dueDate.getDate() + 7);
-                } else {
-                    dueDate.setDate(dueDate.getDate() + 14);
-                }
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner rounded shadow">
+                            <div class="carousel-item active">
+                                <img src="images/IMG-20250727-WA0025.jpg" class="d-block w-100" alt="SPESY Team">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Our Dedicated Team</h5>
+                                    <p>Professional staff ready to serve your logistics needs</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/IMG-20250727-WA0023.jpg" class="d-block w-100" alt="Warehouse Operations">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Warehouse Operations</h5>
+                                    <p>Secure storage and handling of your goods</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/IMG-20250727-WA0018.jpg" class="d-block w-100" alt="Delivery Services">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Delivery Services</h5>
+                                    <p>Timely delivery to your doorstep</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
                 
-                while (dueDate.getDay() === 0) {
-                    dueDate.setDate(dueDate.getDate() + 1);
-                }
-
-                paymentSchedules.push({
-                    id: Date.now() + i,
-                    loan_id: loan.id,
-                    client_id: loan.client_id,
-                    client_name: loan.client_name,
-                    client_phone: loan.client_phone,
-                    branch_id: loan.branch_id,
-                    due_date: dueDate.toISOString().split('T')[0],
-                    due_day: DAYS[dueDate.getDay()],
-                    expected_amount: paymentAmount,
-                    status: 'pending',
-                    paid_amount: 0
-                });
-            }
-        }
-
-        // ==================== INITIALIZATION ====================
-        function init() {
-            // Load from localStorage first
-            loadFromLocalStorage();
-            
-            // Set current user and branch
-            currentUser = users[0];
-            currentBranch = branches[0];
-            
-            // Update UI
-            updateUserInfo();
-            loadBranchSelector();
-            
-            // Load dashboard
-            switchTab('dashboard');
-        }
-
-        function updateUserInfo() {
-            document.getElementById('userName').textContent = currentUser.name;
-            document.getElementById('userBranch').textContent = currentBranch.name;
-            document.getElementById('mobileUserRole').textContent = 
-                currentUser.role === 'admin' ? 'Admin' : 'Branch';
-        }
-
-        function loadBranchSelector() {
-            const selector = document.getElementById('branchSelector');
-            if (currentUser.role === 'admin') {
-                selector.innerHTML = branches.map(b => 
-                    `<option value="${b.id}" ${b.id === currentBranch.id ? 'selected' : ''}>${b.name}</option>`
-                ).join('');
-                selector.disabled = false;
-            } else {
-                selector.innerHTML = `<option value="${currentBranch.id}">${currentBranch.name}</option>`;
-                selector.disabled = true;
-            }
-        }
-
-        function switchBranch() {
-            if (currentUser.role === 'admin') {
-                const branchId = parseInt(document.getElementById('branchSelector').value);
-                currentBranch = branches.find(b => b.id === branchId);
-                updateUserInfo();
-                switchTab(currentTab);
-                showNotification(`Switched to ${currentBranch.name}`);
-            }
-        }
-
-        // ==================== TAB SWITCHING ====================
-        function switchTab(tabName) {
-            currentTab = tabName;
-            closeMenu();
-
-            document.querySelectorAll('.nav-item, .nav-item-bottom').forEach(item => {
-                item.classList.remove('active');
-            });
-
-            const navItems = document.querySelectorAll('.nav-item');
-            for (let item of navItems) {
-                if (item.textContent.toLowerCase().includes(tabName)) {
-                    item.classList.add('active');
-                    break;
-                }
-            }
-
-            const bottomItems = document.querySelectorAll('.nav-item-bottom');
-            for (let item of bottomItems) {
-                if (item.textContent.toLowerCase().includes(tabName)) {
-                    item.classList.add('active');
-                    break;
-                }
-            }
-
-            switch(tabName) {
-                case 'dashboard': loadDashboard(); break;
-                case 'loans': loadLoans(); break;
-                case 'clients': loadClients(); break;
-                case 'payments': loadPayments(); break;
-                case 'schedule': loadSchedule(); break;
-                case 'reconciliation': loadReconciliation(); break;
-                case 'funds': loadFundTransfer(); break;
-                case 'expenses': loadExpenses(); break;
-                case 'reports': loadReports(); break;
-                case 'whatsapp': loadWhatsApp(); break;
-                case 'admin': loadAdmin(); break;
-                default: loadDashboard();
-            }
-        }
-
-        // ==================== DASHBOARD ====================
-        function loadDashboard() {
-            const today = new Date().toISOString().split('T')[0];
-            
-            const todayPayments = paymentSchedules.filter(s => 
-                s.branch_id === currentBranch.id && s.due_date === today && s.status === 'pending'
-            );
-            
-            const totalDueToday = todayPayments.reduce((sum, s) => sum + s.expected_amount, 0);
-            
-            const overdue = paymentSchedules.filter(s => 
-                s.branch_id === currentBranch.id && 
-                s.status === 'pending' && 
-                new Date(s.due_date) < new Date()
-            );
-
-            const upcoming = paymentSchedules.filter(s => {
-                const dueDate = new Date(s.due_date);
-                const todayDate = new Date();
-                return s.branch_id === currentBranch.id && 
-                       s.status === 'pending' &&
-                       dueDate > todayDate &&
-                       dueDate <= new Date(todayDate.setDate(todayDate.getDate() + 7));
-            });
-
-            const pendingLoans = loanApplications.filter(l => 
-                l.branch_id === currentBranch.id && l.status === 'pending'
-            );
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Dashboard</h1>
-                        <p>${currentBranch.name}</p>
-                    </div>
-                    <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Search...">
-                        <button onclick="searchDashboard()">Go</button>
+                <div class="col-lg-6">
+                    <p>SPESY Cargo & Logistics is a dynamic company dedicated to transforming lives through logistics and entrepreneurship. Based in Uganda at Old Kampala Supreme Council Building, we specialize in air and sea shipping between China, Uganda, and East African countries, supporting SMEs, small-scale farmers, and home-based producers. Our arm, SPESY Business Solutions, empowers young job seekers to become job creators with expert consultancy and equipment sourcing starting at just $300.</p>
+                    
+                    <div class="mt-4">
+                        <h4>Our Vision</h4>
+                        <p>To be the leading logistics and business development partner in East Africa, turning potential into prosperity.</p>
+                        
+                        <h4>Our Mission</h4>
+                        <p>To deliver fast, cost-effective shipping and tailored business support, uplifting communities and fostering sustainable growth.</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="dashboard-grid">
-                    <div class="card" onclick="loadDashboardTab('today')">
-                        <h3>Today</h3>
-                        <div class="card-value">${formatCurrency(totalDueToday)}</div>
-                        <div class="card-sub">${todayPayments.length} payments</div>
-                    </div>
-                    <div class="card" onclick="loadDashboardTab('upcoming')">
-                        <h3>Upcoming</h3>
-                        <div class="card-value">${upcoming.length}</div>
-                        <div class="card-sub">Next 7 days</div>
-                    </div>
-                    <div class="card" onclick="loadDashboardTab('overdue')">
-                        <h3>Overdue</h3>
-                        <div class="card-value">${overdue.length}</div>
-                        <div class="card-sub">Follow up</div>
-                    </div>
-                    <div class="card" onclick="loadDashboardTab('pending')">
-                        <h3>Pending</h3>
-                        <div class="card-value">${pendingLoans.length}</div>
-                        <div class="card-sub">Awaiting approval</div>
-                    </div>
-                </div>
-
-                <div class="tabs-container">
-                    <div class="tabs">
-                        <div class="tab active" onclick="loadDashboardTab('today')">Today</div>
-                        <div class="tab" onclick="loadDashboardTab('upcoming')">Upcoming (${upcoming.length})</div>
-                        <div class="tab" onclick="loadDashboardTab('overdue')">Overdue (${overdue.length})</div>
-                        <div class="tab" onclick="loadDashboardTab('pending')">Pending (${pendingLoans.length})</div>
-                    </div>
-
-                    <div id="dashboardContent">
-                        ${renderTodayPayments()}
+    <!-- Services Section -->
+    <section class="py-5 bg-light" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Services</h2>
+                <p class="lead text-muted">Tailored Solutions for Your Success</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-plane"></i> <i class="fas fa-ship"></i>
+                        </div>
+                        <h4>Air & Sea Shipping</h4>
+                        <p>Fast and reliable transport from China to Uganda and East Africa (Express: 4 days, $14/kg; Normal: 11 days, $11/kg).</p>
                     </div>
                 </div>
-            `;
-        }
-
-        function renderTodayPayments() {
-            const today = new Date().toISOString().split('T')[0];
-            const payments = paymentSchedules.filter(s => 
-                s.branch_id === currentBranch.id && s.due_date === today && s.status === 'pending'
-            );
-
-            if (payments.length === 0) {
-                return '<div class="card">No payments scheduled for today</div>';
-            }
-
-            return `
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Client</th>
-                                <th>Phone</th>
-                                <th>Amount</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${payments.map(p => `
-                                <tr>
-                                    <td>${p.client_name}</td>
-                                    <td>${p.client_phone}</td>
-                                    <td>${formatCurrency(p.expected_amount)}</td>
-                                    <td>
-                                        <button class="btn-small btn-success" onclick="showPaymentModal(${p.id})">Pay</button>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        function loadDashboardTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-
-            let content = '';
-
-            if (tab === 'today') {
-                content = renderTodayPayments();
-            } else if (tab === 'upcoming') {
-                const upcoming = paymentSchedules.filter(s => {
-                    const dueDate = new Date(s.due_date);
-                    const today = new Date();
-                    return s.branch_id === currentBranch.id && 
-                           s.status === 'pending' &&
-                           dueDate > today &&
-                           dueDate <= new Date(today.setDate(today.getDate() + 7));
-                }).sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
                 
-                content = `
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Day</th>
-                                    <th>Client</th>
-                                    <th>Phone</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${upcoming.map(s => `
-                                    <tr>
-                                        <td>${formatDate(s.due_date)}</td>
-                                        <td>${DAYS[new Date(s.due_date).getDay()]}</td>
-                                        <td>${s.client_name}</td>
-                                        <td>${s.client_phone}</td>
-                                        <td>${formatCurrency(s.expected_amount)}</td>
-                                    </tr>
-                                `).join('')}
-                                ${upcoming.length === 0 ? '<tr><td colspan="5" class="text-center">No upcoming payments</td></tr>' : ''}
-                            </tbody>
-                        </table>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h4>Product Sourcing & Verification</h4>
+                        <p>Access quality goods like agricultural machinery and garments with trusted suppliers.</p>
                     </div>
-                `;
-            } else if (tab === 'overdue') {
-                const overdue = paymentSchedules.filter(s => 
-                    s.branch_id === currentBranch.id && 
-                    s.status === 'pending' && 
-                    new Date(s.due_date) < new Date()
-                ).sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
+                </div>
                 
-                content = `
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Due Date</th>
-                                    <th>Days</th>
-                                    <th>Client</th>
-                                    <th>Phone</th>
-                                    <th>Amount</th>
-                                    <th>Penalty</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${overdue.map(s => {
-                                    const days = Math.floor((new Date() - new Date(s.due_date)) / (1000*60*60*24));
-                                    const penalty = s.expected_amount * 0.02 * days;
-                                    return `
-                                        <tr>
-                                            <td>${formatDate(s.due_date)}</td>
-                                            <td>${days}</td>
-                                            <td>${s.client_name}</td>
-                                            <td>${s.client_phone}</td>
-                                            <td>${formatCurrency(s.expected_amount)}</td>
-                                            <td>${formatCurrency(penalty)}</td>
-                                        </tr>
-                                    `;
-                                }).join('')}
-                                ${overdue.length === 0 ? '<tr><td colspan="6" class="text-center">No overdue payments</td></tr>' : ''}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-            } else if (tab === 'pending') {
-                const pending = loanApplications.filter(l => 
-                    l.branch_id === currentBranch.id && l.status === 'pending'
-                );
-                content = `
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Client</th>
-                                    <th>Amount</th>
-                                    <th>Applied</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${pending.map(l => `
-                                    <tr>
-                                        <td>${l.client_name}</td>
-                                        <td>${formatCurrency(l.amount)}</td>
-                                        <td>${formatDate(l.created_at)}</td>
-                                        <td>
-                                            ${currentUser.role === 'admin' ? 
-                                                `<div class="btn-group">
-                                                    <button class="btn-small btn-success" onclick="approveLoan(${l.id})">Approve</button>
-                                                    <button class="btn-small btn-danger" onclick="rejectLoan(${l.id})">Reject</button>
-                                                </div>` : 
-                                                '<span class="status-badge status-pending">Pending</span>'}
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                                ${pending.length === 0 ? '<tr><td colspan="4" class="text-center">No pending approvals</td></tr>' : ''}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-            }
-
-            document.getElementById('dashboardContent').innerHTML = content;
-        }
-
-        function searchDashboard() {
-            const term = document.getElementById('searchInput').value.toLowerCase();
-            showNotification('Searching...');
-        }
-
-        // ==================== LOANS ====================
-        function loadLoans() {
-            const branchLoans = loanApplications.filter(l => l.branch_id === currentBranch.id);
-            const pending = branchLoans.filter(l => l.status === 'pending');
-            const approved = branchLoans.filter(l => l.status === 'approved');
-            const cancelled = branchLoans.filter(l => ['cancelled', 'rejected'].includes(l.status));
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Loan Applications</h1>
-                        <p>${currentBranch.name}</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Customs Clearance</h4>
+                        <p>Seamless import processes and doorstep delivery with no delays or hidden charges.</p>
                     </div>
                 </div>
-
-                <div class="tabs-container">
-                    <div class="tabs">
-                        <div class="tab active" onclick="loadLoansTab('new')">New Application</div>
-                        <div class="tab" onclick="loadLoansTab('pending')">Pending (${pending.length})</div>
-                        <div class="tab" onclick="loadLoansTab('approved')">Approved (${approved.length})</div>
-                        <div class="tab" onclick="loadLoansTab('cancelled')">Cancelled (${cancelled.length})</div>
-                    </div>
-
-                    <div id="loansContent">
-                        ${renderNewLoanForm()}
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4>Business Plan Development</h4>
+                        <p>Customized plans to kickstart your venture with expert guidance.</p>
                     </div>
                 </div>
-            `;
-        }
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Strategic Consulting</h4>
+                        <p>Expert guidance from idea to operation for your business success.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 p-4 position-relative">
+                        <div class="offer-badge">HOT</div>
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>Equipment Sourcing</h4>
+                        <p>Affordable tools from $300, delivered via our logistics network.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        function renderNewLoanForm() {
-            return `
-                <div class="form-container">
-                    <h3 style="margin-bottom: 20px;">New Loan Application</h3>
-                    <form onsubmit="submitLoanApplication(event)">
-                        <div class="form-group">
-                            <label>Client Account Number</label>
-                            <input type="text" id="loanClientAccount" placeholder="Enter account number to auto-fill" 
-                                   onblur="loadClientByAccount(this.value)">
-                            <small style="color: var(--gray);">Leave empty for new client</small>
+    <!-- SPESY Business Solutions Section -->
+    <section class="business-solutions py-5" id="solutions">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">SPESY Business Solutions</h2>
+                <p class="lead text-muted">Empowering young entrepreneurs to become job creators</p>
+            </div>
+
+
+            <!-- Image Carousel -->
+            <div id="solutionsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+                <div class="carousel-inner rounded shadow">
+                    <div class="carousel-item active">
+                        <img src="images/IMG-20250720-WA0039.jpg" class="d-block w-100" alt="Entrepreneur Success">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>From Job Seekers to Job Creators</h5>
+                            <p>Our incubation program helps young entrepreneurs launch successful businesses</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0038.jpg" class="d-block w-100" alt="Entrepreneur Success">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>From Job Seekers to Job Creators</h5>
+                            <p>Our incubation program helps young entrepreneurs launch successful businesses</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0040.jpg" class="d-block w-100" alt="Business Training">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Business Training</h5>
+                            <p>Practical skills development for sustainable enterprises</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0083.jpg" class="d-block w-100" alt="Business Training">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Seed Planter</h5>
+                            <p>Plant your seeds with ease</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0060.jpg" class="d-block w-100" alt="Business Training">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Ice Cream Maker</h5>
+                            <p>This machine is very economical when it comes to power consumption</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0061.jpg" class="d-block w-100" alt="Business Training">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Ice Cream Maker</h5>
+                            <p>This machine is very economical when it comes to power consumption</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0060.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250727-WA0019.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted fabrics</h5>
+                            <p>We deliver bride fabrics</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0084.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+
+                                                            <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0063.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Maize Thresher</h5>
+                            <p>We have different sizes and capacities of maize Threshers</p>
+                        </div>
+                    </div>
+                                                            <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0062.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Maize Thresher</h5>
+                            <p>We have different sizes and capacities of maize Threshers</p>
+                        </div>
+                    </div>
+
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0064.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Animal Feed Mixer(Emmere Y'ebisolo n'ebinyonyi)</h5>
+                            <p>We have different types of Animal Feed Mixers</p>
+                        </div>
+                    </div>
+
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0065.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Squeezers</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0009.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                    </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0008.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0007.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0006.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0005.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0004.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0003.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0002.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0001.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0048.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0047.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0046.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0050.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0044.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0043.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0042.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0041.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0010.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0052.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0051.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                        <div class="carousel-item">
+                        <img src="images/IMG-20250727-WA0022.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                        <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0049.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250802-WA0013.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250802-WA0012.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250802-WA0011.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250802-WA0010.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250802-WA0009.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250727-WA0021.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250726-WA0030.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0082.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0069.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0068.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                           <div class="carousel-item">
+                        <img src="images/IMG-20250725-WA0045.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                          <div class="carousel-item">
+                        <img src="images/IMG-20250720-WA0011.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <!-- ================================== -->
+
+
+                          <div class="carousel-item">
+                        <img src="images/IMG-20250818-WA0004" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Equipment Delivery</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+
+
+
+                         <div class="carousel-item">
+                        <img src="images/IMG-20250818-WA0005" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                         <div class="carousel-item">
+                        <img src="images/IMG-20250819-WA0001" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250819-WA0002.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250819-WA0004.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0024.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0025.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0026.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0027.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0028.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0029.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0030.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0031.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                                             <div class="carousel-item">
+                        <img src="images/IMG-20250820-WA0032.jpg" class="d-block w-100" alt="Equipment Delivery">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Sorted and unsorted Fabrics(Ndibota)</h5>
+                            <p>We source and deliver quality equipment for your business needs</p>
+                        </div>
+                    </div>
+
+                    <!-- ================================== -->
+
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#solutionsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#solutionsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Business Incubation</h3>
+                        <p>We transform job seekers into job creators through our comprehensive incubation program. Our step-by-step guidance helps young entrepreneurs launch and grow sustainable businesses, from idea generation to market entry and beyond.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Equipment Sourcing</h3>
+                        <p>Access affordable, quality equipment starting at just $300. We source and deliver machinery and tools tailored to your business needs, from agricultural equipment to food processing machines, helping you start production quickly.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Market Research</h3>
+                        <p>Our expert team conducts thorough market analysis to identify opportunities, assess competition, and determine the viability of your business idea, ensuring you make informed decisions before investing.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Partnership Building</h3>
+                        <p>We connect entrepreneurs with potential investors, suppliers, and distribution networks, creating valuable partnerships that accelerate business growth and sustainability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Gallery Section -->
+    <section class="py-5" id="gallery">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Gallery</h2>
+                <p class="lead text-muted">Explore our work and success stories</p>
+            </div>
+            
+            <div class="gallery-container">
+                <!-- Gallery items will be dynamically loaded from the images folder -->
+                <div class="gallery-item">
+                    <img src="images/IMG-20250720-WA0039.jpg" alt="Gallery Image 1" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250720-WA0038.jpg" alt="Gallery Image 2" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250720-WA0040.jpg" alt="Gallery Image 3" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250725-WA0083.jpg" alt="Gallery Image 4" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250725-WA0060.jpg" alt="Gallery Image 5" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250725-WA0061.jpg" alt="Gallery Image 6" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250727-WA0018.jpg" alt="Gallery Image 7" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/IMG-20250727-WA0023.jpg" alt="Gallery Image 8" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(this.src)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-5 bg-light" id="benefits">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Why Choose SPESY?</h2>
+                <p class="lead text-muted">We go the extra mile for your success</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title">Our Advantages</h4>
+                            <ul class="list-unstyled">
+                                <li class="benefit-item">
+                                    <i class="fas fa-check-circle benefit-icon"></i>
+                                    <strong>Fast Delivery:</strong> Express shipping in just 4 days
+                                </li>
+                                <li class="benefit-item">
+                                    <i class="fas fa-check-circle benefit-icon"></i>
+                                    <strong>Affordable Rates:</strong> Competitive pricing from $11/kg
+                                </li>
+                                <li class="benefit-item">
+                                    <i class="fas fa-check-circle benefit-icon"></i>
+                                    <strong>Trusted Suppliers:</strong> Verified partners in China
+                                </li>
+                                <li class="benefit-item">
+                                    <i class="fas fa-check-circle benefit-icon"></i>
+                                    <strong>Doorstep Delivery:</strong> No need to worry about customs
+                                </li>
+                                <li class="benefit-item">
+                                    <i class="fas fa-check-circle benefit-icon"></i>
+                                    <strong>Business Support:</strong> From idea to operation
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title">Our Impact</h4>
+                            <div class="row text-center">
+                                <div class="col-6 mb-4">
+                                    <div class="display-4 text-primary">50+</div>
+                                    <p class="text-muted">Businesses Supported</p>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <div class="display-4 text-primary">100+</div>
+                                    <p class="text-muted">Equipment Delivered</p>
+                                </div>
+                                <div class="col-6">
+                                    <div class="display-4 text-primary">200+</div>
+                                    <p class="text-muted">Satisfied Clients</p>
+                                </div>
+                                <div class="col-6">
+                                    <div class="display-4 text-primary">500+</div>
+                                    <p class="text-muted">Shipments Completed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-section text-center">
+                <h2 class="mb-4">Ready to Start Your Import Business or Launch Your Venture?</h2>
+                <p class="lead mb-4">We'll handle the logistics while you focus on growing your business</p>
+                <a href="#contact" class="btn btn-light btn-lg px-5">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+   <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="contact-card h-100">
+                        <h2 class="fw-bold mb-4">Get in Touch</h2>
+
+
+                        <div class="d-flex align-items-start mb-4">
+    <i class="contact-icon fas fa-clock"></i>
+    <div>
+        <h5>Current Time</h5>
+        <div class="world-times">
+            <p class="mb-1"><strong>Uganda:</strong> <span id="uganda-time" class="time-display"></span></p>
+            <p class="mb-1"><strong>China:</strong> <span id="china-time" class="time-display"></span></p>
+            
+        </div>
+    </div>
+</div>
+
+
+                          <div class="mb-4">
+                            <h5><i class="fas fa-envelope contact-icon"></i> Email</h5>
+                            <a href="mailto:info@spesycargo.com" class="text-decoration-none">info@spesycargo.com</a>
                         </div>
                         
-                        <div id="clientExistsMessage" style="display: none; padding: 10px; background: #e8f5e8; border-radius: 5px; margin-bottom: 15px;">
-                            ✓ Client found in system
+                        <div class="mb-4">
+                    <img src="https://flagcdn.com/w80/cn.png" alt="China Flag" class="img-fluid" style="height: 40px;">
+                    <h4 class="mt-2">China Office</h4>
+
+
+                            <h5><i class="fas fa-phone-alt contact-icon"></i>WhatsApp</h5>
+                            <div class="d-flex flex-column">
+                                <a href="https://wa.me/8613724196224" class="text-decoration-none mb-2">+86 137 241 962 24</a>
+                                <a href="https://wa.me/256778180669" class="text-decoration-none mb-2">+256 778 180 669</a>
+
+                            </div>
                         </div>
 
-                        <input type="hidden" id="loanClientId">
 
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Client Name *</label>
-                                <input type="text" id="loanClientName" required>
+                        <div class="mb-4">
+                            <img src="https://flagcdn.com/w80/ug.png" alt="Uganda Flag" class="img-fluid" style="height: 40px;">
+
+                                    <h5 class="world-times">  
+            <p class="mb-1"><span id="uganda-time" class="time-display"></span></p>
+            </h5>
+
+
+                    <h4 class="mt-2">Uganda Headquarters</h4>
+
+
+                            <h5><i class="fas fa-phone-alt contact-icon"></i> Phone & WhatsApp</h5>
+                            <div class="d-flex flex-column">
+                                <p class="mb-0">Old Kampala Opposite Police</p>
+                                <a href="https://wa.me/256 778 180 669" class="text-decoration-none mb-2">+256 778 180 669</a>
+                                <a href="https://wa.me/256754971483" class="text-decoration-none mb-2">+256 703 317 763</a>
+
+                            </div>
+                        </div>
+                        
+
+
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card h-100 p-4">
+                        <h2 class="fw-bold mb-4">Submit Inquiry</h2>
+                        <p class="mb-4">Fill out this form and we'll get back to you within 24 hours</p>
+                        
+                        <form id="quoteForm" action="mailto:info@spesycargo.com" method="post" enctype="text/plain">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
                             </div>
                             
-                            <div class="form-group">
-                                <label>Phone Number *</label>
-                                <input type="tel" id="loanPhone" required placeholder="0772123456">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
                             </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Your Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Submit Inquiry</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                            <div class="form-group">
-                                <label>Village/Parish</label>
-                                <input type="text" id="loanVillage">
-                            </div>
+    <!-- Footer -->
+    <footer class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>About SPESY</h5>
+                    <p>Transforming lives through logistics and entrepreneurship. Your trusted partner for shipping and business development services in East Africa.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white">Home</a></li>
+                        <li><a href="#about" class="text-white">About Us</a></li>
+                        <li><a href="#services" class="text-white">Services</a></li>
+                        <li><a href="#solutions" class="text-white">Business Solutions</a></li>
+                        <li><a href="#gallery" class="text-white">Gallery</a></li>
+                        <li><a href="#contact" class="text-white">Contact</a></li>
+                    </ul>
 
-                            <div class="form-group">
-                                <label>Loan Amount (UGX) *</label>
-                                <input type="number" id="loanAmount" required min="10000" step="1000">
-                            </div>
+                    <!-- floating image -->
 
-                            <div class="form-group">
-                                <label>Interest Rate (%) *</label>
-                                <select id="interestRate" required onchange="toggleOtherInterest()">
-                                    ${INTEREST_RATES.map(rate => 
-                                        `<option value="${rate}">${rate}%</option>`
-                                    ).join('')}
-                                </select>
-                            </div>
-
-                            <div id="otherInterestDiv" style="display: none;" class="form-group">
-                                <label>Specify Interest Rate</label>
-                                <input type="number" id="otherInterest" min="1" max="100" step="0.1">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Purpose of Loan</label>
-                                <input type="text" id="loanPurpose" placeholder="e.g., Business, School fees">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Repayment Period (Months) *</label>
-                                <select id="loanPeriod" required>
-                                    <option value="1">1 month</option>
-                                    <option value="2">2 months</option>
-                                    <option value="3">3 months</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Repayment Frequency *</label>
-                                <select id="loanFrequency" required>
-                                    <option value="weekly">Weekly (Skip Sundays)</option>
-                                    <option value="biweekly">Bi-Weekly (Skip Sundays)</option>
-                                </select>
-                            </div>
+                    <div id="floating-image" class="floating-image">
+                    <img src="profiles/hover.png" alt="Floating help icon" draggable="false">
                         </div>
 
-                        <h4 style="margin: 25px 0 15px;">Guarantor 1</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Guarantor 1 Name *</label>
-                                <input type="text" id="guarantor1Name" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Guarantor 1 Phone *</label>
-                                <input type="tel" id="guarantor1Phone" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ID Type</label>
-                                <select id="guarantor1IdType">
-                                    ${ID_TYPES.map(type => `<option value="${type}">${type.replace('_', ' ').toUpperCase()}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>ID Number</label>
-                                <input type="text" id="guarantor1IdNumber">
-                            </div>
-                        </div>
-
-                        <h4 style="margin: 25px 0 15px;">Guarantor 2</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Guarantor 2 Name *</label>
-                                <input type="text" id="guarantor2Name" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Guarantor 2 Phone *</label>
-                                <input type="tel" id="guarantor2Phone" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ID Type</label>
-                                <select id="guarantor2IdType">
-                                    ${ID_TYPES.map(type => `<option value="${type}">${type.replace('_', ' ').toUpperCase()}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>ID Number</label>
-                                <input type="text" id="guarantor2IdNumber">
-                            </div>
-                        </div>
-
-                        <h4 style="margin: 25px 0 15px;">Collateral</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Collateral Type</label>
-                                <select id="collateralType" onchange="toggleOtherCollateral()">
-                                    ${COLLATERAL_TYPES.map(type => `<option value="${type}">${type}</option>`).join('')}
-                                </select>
-                            </div>
-
-                            <div id="otherCollateralDiv" style="display: none;" class="form-group">
-                                <label>Specify Other Collateral</label>
-                                <input type="text" id="otherCollateral" placeholder="e.g., Livestock, Furniture...">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Collateral Description</label>
-                                <textarea id="collateralDesc" rows="3"></textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Collateral Image</label>
-                                <button type="button" class="camera-btn" onclick="document.getElementById('collateralFile').click()">
-                                    📸 Upload Image
-                                </button>
-                                <input type="file" id="collateralFile" accept="image/*" style="display: none;" onchange="previewCollateral(event)">
-                                <img id="collateralPreview" class="image-preview">
-                            </div>
-                        </div>
-
-                        <div class="btn-group" style="margin-top: 20px;">
-                            <button type="submit" class="btn btn-primary">Submit Application</button>
-                            <button type="button" class="btn btn-warning" onclick="loadLoans()">Cancel</button>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to our newsletter for updates and offers.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
                         </div>
                     </form>
+                    <p><i class="fas fa-phone me-2"></i> +256 754 971483</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@spesycargo.com</p>
+
+                    <div class="col-md-4 mb-4 mb-md-0">
+    <h5>Scan to Visit</h5>
+    <div class="text-center">
+        <!-- QR Code will be generated here -->
+        <div id="qrcode" class="mb-2"></div>
+        <p class="small">Scan this QR code to visit our website on your mobile device</p>
+    </div>
+</div>
+
                 </div>
 
-                <div class="table-container">
-                    <h3 style="margin-bottom: 20px;">Recent Applications</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Loan Number</th>
-                                <th>Client</th>
-                                <th>Amount</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${loanApplications.filter(l => l.branch_id === currentBranch.id).slice(0, 10).map(loan => `
-                                <tr>
-                                    <td>${loan.loan_number || 'N/A'}</td>
-                                    <td>${loan.client_name}</td>
-                                    <td>${formatCurrency(loan.amount)}</td>
-                                    <td><span class="status-badge status-${loan.status}">${loan.status}</span></td>
-                                    <td>
-                                        <div class="btn-group">
-                                            <button class="btn-small" onclick="viewLoanDetails(${loan.id})">View</button>
-                                            ${loan.status === 'approved' ? `
-                                                <button class="btn-small btn-danger" onclick="cancelLoan(${loan.id})">Cancel</button>
-                                            ` : ''}
-                                            ${loan.status === 'pending' && currentUser.role === 'admin' ? `
-                                                <button class="btn-small btn-success" onclick="approveLoan(${loan.id})">Approve</button>
-                                                <button class="btn-small btn-danger" onclick="rejectLoan(${loan.id})">Reject</button>
-                                            ` : ''}
-                                        </div>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                            ${loanApplications.filter(l => l.branch_id === currentBranch.id).length === 0 ? 
-                                '<tr><td colspan="5" class="text-center">No loan applications yet</td></tr>' : ''}
-                        </tbody>
-                    </table>
+
+
+
+            </div>
+            
+            <hr class="my-4 bg-light">
+            
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 SPESY Cargo & Logistics. All Rights Reserved.</p>
+                <p class="mb-0">developed by JamKom IT Consults +256 752965680</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-            `;
-        }
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="Zoomed Image" class="modal-img">
+                </div>
+            </div>
+        </div>
+    </div>
 
-        function loadLoansTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-            if (tab === 'new') {
-                document.getElementById('loansContent').innerHTML = renderNewLoanForm();
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    
+    <!-- Custom JS -->
+
+<!-- Time javascript -->
+
+<script type="text/javascript">
+    
+    function updateWorldClocks() {
+    const options = {
+        timeZone: 'Asia/Shanghai',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    };
+    
+    // Uganda Time (Africa/Kampala)
+    const ugandaTime = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Africa/Kampala',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    
+    // China Time (Asia/Shanghai)
+    const chinaTime = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Shanghai',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    
+    // South Korea Time (Asia/Seoul)
+    const koreaTime = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Seoul',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    
+    document.getElementById('uganda-time').textContent = ugandaTime;
+    document.getElementById('china-time').textContent = chinaTime;
+    document.getElementById('korea-time').textContent = koreaTime;
+}
+
+// Update clocks immediately and then every second
+updateWorldClocks();
+setInterval(updateWorldClocks, 1000);
+
+</script>
+
+
+
+    <script>
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            var backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
             } else {
-                const branchLoans = loanApplications.filter(l => l.branch_id === currentBranch.id);
-                let filteredLoans = [];
-                
-                if (tab === 'pending') {
-                    filteredLoans = branchLoans.filter(l => l.status === 'pending');
-                } else if (tab === 'approved') {
-                    filteredLoans = branchLoans.filter(l => l.status === 'approved');
-                } else if (tab === 'cancelled') {
-                    filteredLoans = branchLoans.filter(l => ['cancelled', 'rejected'].includes(l.status));
-                }
-
-                document.getElementById('loansContent').innerHTML = `
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Loan Number</th>
-                                    <th>Client</th>
-                                    <th>Amount</th>
-                                    <th>Applied</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${filteredLoans.map(loan => `
-                                    <tr>
-                                        <td>${loan.loan_number || 'N/A'}</td>
-                                        <td>${loan.client_name}</td>
-                                        <td>${formatCurrency(loan.amount)}</td>
-                                        <td>${formatDate(loan.created_at)}</td>
-                                        <td><span class="status-badge status-${loan.status}">${loan.status}</span></td>
-                                    </tr>
-                                `).join('')}
-                                ${filteredLoans.length === 0 ? '<tr><td colspan="5" class="text-center">No records found</td></tr>' : ''}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
+                backToTop.classList.remove('visible');
             }
-        }
-
-        function toggleOtherInterest() {
-            const interest = document.getElementById('interestRate').value;
-            document.getElementById('otherInterestDiv').style.display = 
-                interest === 'other' ? 'block' : 'none';
-        }
-
-        function toggleOtherCollateral() {
-            const collateral = document.getElementById('collateralType').value;
-            document.getElementById('otherCollateralDiv').style.display = 
-                collateral === 'Other' ? 'block' : 'none';
-        }
-
-        function previewCollateral(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const preview = document.getElementById('collateralPreview');
-                    preview.src = e.target.result;
-                    preview.classList.add('show');
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function loadClientByAccount(account) {
-            if (!account) return;
-            
-            const client = clients.find(c => c.account_number === account && c.branch_id === currentBranch.id);
-            
-            if (client) {
-                document.getElementById('loanClientName').value = client.name;
-                document.getElementById('loanPhone').value = client.phone;
-                document.getElementById('loanVillage').value = client.village || '';
-                document.getElementById('loanClientId').value = client.id;
-                document.getElementById('clientExistsMessage').style.display = 'block';
-            } else {
-                document.getElementById('clientExistsMessage').style.display = 'none';
-            }
-        }
-
-        function submitLoanApplication(event) {
-            event.preventDefault();
-            
-            const interestRate = document.getElementById('interestRate').value;
-            const finalInterest = interestRate === 'other' ? 
-                parseFloat(document.getElementById('otherInterest').value) : 
-                parseFloat(interestRate);
-
-            if (interestRate === 'other' && (!finalInterest || finalInterest <= 0)) {
-                showNotification('Please enter a valid interest rate', 'error');
-                return;
-            }
-
-            let clientId = document.getElementById('loanClientId').value;
-            const clientName = document.getElementById('loanClientName').value;
-            const clientPhone = document.getElementById('loanPhone').value;
-            
-            if (!clientId) {
-                const newClient = {
-                    id: Date.now(),
-                    account_number: generateAccountNumber(clientName, ''),
-                    name: clientName,
-                    phone: clientPhone,
-                    village: document.getElementById('loanVillage').value,
-                    branch_id: currentBranch.id,
-                    created_at: new Date().toISOString()
-                };
-                clients.push(newClient);
-                clientId = newClient.id;
-                showNotification(`New client created with account: ${newClient.account_number}`);
-            }
-
-            const loanAmount = parseFloat(document.getElementById('loanAmount').value);
-            const totalAmount = loanAmount + (loanAmount * finalInterest / 100);
-            
-            const loan = {
-                id: Date.now(),
-                loan_number: 'LN' + Date.now().toString().slice(-8),
-                client_id: clientId,
-                client_account: document.getElementById('loanClientAccount').value || 'NEW',
-                client_name: clientName,
-                client_phone: clientPhone,
-                amount: loanAmount,
-                interest_rate: finalInterest,
-                purpose: document.getElementById('loanPurpose').value,
-                period_months: parseInt(document.getElementById('loanPeriod').value),
-                frequency: document.getElementById('loanFrequency').value,
-                guarantor1_name: document.getElementById('guarantor1Name').value,
-                guarantor1_phone: document.getElementById('guarantor1Phone').value,
-                guarantor1_id_type: document.getElementById('guarantor1IdType').value,
-                guarantor1_id_number: document.getElementById('guarantor1IdNumber').value,
-                guarantor2_name: document.getElementById('guarantor2Name').value,
-                guarantor2_phone: document.getElementById('guarantor2Phone').value,
-                guarantor2_id_type: document.getElementById('guarantor2IdType').value,
-                guarantor2_id_number: document.getElementById('guarantor2IdNumber').value,
-                collateral_type: document.getElementById('collateralType').value === 'Other' ? 
-                    document.getElementById('otherCollateral').value : 
-                    document.getElementById('collateralType').value,
-                collateral_description: document.getElementById('collateralDesc').value,
-                branch_id: currentBranch.id,
-                status: 'pending',
-                applied_by: currentUser.id,
-                total_amount: totalAmount,
-                balance: totalAmount,
-                created_at: new Date().toISOString()
-            };
-            
-            loanApplications.push(loan);
-            saveToLocalStorage();
-            showNotification('Loan application submitted successfully');
-            loadLoans();
-        }
-
-        function approveLoan(loanId) {
-            if (currentUser.role !== 'admin') {
-                showNotification('Only administrators can approve loans', 'error');
-                return;
-            }
-            
-            const loan = loanApplications.find(l => l.id === loanId);
-            if (loan) {
-                loan.status = 'approved';
-                loan.approved_by = currentUser.id;
-                loan.approved_date = new Date().toISOString();
-                loan.disbursed_date = new Date().toISOString();
-                
-                const branch = branches.find(b => b.id === loan.branch_id);
-                if (branch) {
-                    branch.cashBalance -= loan.amount;
-                }
-                
-                generatePaymentSchedule(loan);
-                
-                saveToLocalStorage();
-                showNotification('Loan approved and disbursed');
-                loadLoans();
-            }
-        }
-
-        function rejectLoan(loanId) {
-            if (currentUser.role !== 'admin') return;
-            
-            const loan = loanApplications.find(l => l.id === loanId);
-            if (loan) {
-                loan.status = 'rejected';
-                saveToLocalStorage();
-                showNotification('Loan rejected');
-                loadLoans();
-            }
-        }
-
-        function cancelLoan(loanId) {
-            if (!confirm('Are you sure you want to cancel this loan?')) return;
-            
-            const loan = loanApplications.find(l => l.id === loanId);
-            if (loan) {
-                loan.status = 'cancelled';
-                
-                const branch = branches.find(b => b.id === loan.branch_id);
-                if (branch) {
-                    branch.cashBalance += loan.balance || loan.amount;
-                }
-                
-                paymentSchedules.forEach(s => {
-                    if (s.loan_id === loanId && s.status === 'pending') {
-                        s.status = 'cancelled';
-                    }
-                });
-                
-                saveToLocalStorage();
-                showNotification('Loan cancelled and funds refunded');
-                loadLoans();
-            }
-        }
-
-        function viewLoanDetails(loanId) {
-            const loan = loanApplications.find(l => l.id === loanId);
-            if (!loan) return;
-
-            const schedules = paymentSchedules.filter(s => s.loan_id === loanId);
-            const paidSchedules = schedules.filter(s => s.status === 'paid');
-            const totalPaid = paidSchedules.reduce((sum, s) => sum + (s.paid_amount || 0), 0);
-
-            alert(`
-                Loan Details:
-                Loan Number: ${loan.loan_number}
-                Client: ${loan.client_name}
-                Amount: ${formatCurrency(loan.amount)}
-                Interest: ${loan.interest_rate}%
-                Total: ${formatCurrency(loan.total_amount)}
-                Paid: ${formatCurrency(totalPaid)}
-                Balance: ${formatCurrency(loan.balance || loan.total_amount)}
-                Status: ${loan.status}
-                Period: ${loan.period_months} months
-                Frequency: ${loan.frequency}
-                
-                Guarantor 1: ${loan.guarantor1_name} (${loan.guarantor1_phone})
-                Guarantor 2: ${loan.guarantor2_name} (${loan.guarantor2_phone})
-                Collateral: ${loan.collateral_type || 'None'}
-            `);
-        }
-
-        // ==================== CLIENTS ====================
-        function loadClients() {
-            const branchClients = clients.filter(c => c.branch_id === currentBranch.id);
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Clients</h1>
-                        <p>${branchClients.length} registered clients</p>
-                    </div>
-                </div>
-
-                <div class="form-container">
-                    <h3 style="margin-bottom: 20px;">Register New Client</h3>
-                    <form onsubmit="registerClient(event)">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Full Name *</label>
-                                <input type="text" id="clientName" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Phone Number *</label>
-                                <input type="tel" id="clientPhone" required placeholder="0772123456">
-                            </div>
-                            <div class="form-group">
-                                <label>Date of Birth</label>
-                                <input type="date" id="clientDob">
-                            </div>
-                            <div class="form-group">
-                                <label>ID Type</label>
-                                <select id="clientIdType">
-                                    ${ID_TYPES.map(type => `<option value="${type}">${type.replace('_', ' ').toUpperCase()}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>ID Number</label>
-                                <input type="text" id="clientIdNumber">
-                            </div>
-                            <div class="form-group">
-                                <label>Village/Parish</label>
-                                <input type="text" id="clientVillage">
-                            </div>
-                            <div class="form-group">
-                                <label>Email</label>
-                                <input type="email" id="clientEmail">
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Register Client</button>
-                    </form>
-                </div>
-
-                <div class="table-container">
-                    <h3 style="margin-bottom: 20px;">Client List</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Account</th>
-                                <th>Name</th>
-                                <th>Phone</th>
-                                <th>Village</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${branchClients.map(c => `
-                                <tr>
-                                    <td><strong>${c.account_number}</strong></td>
-                                    <td>${c.name}</td>
-                                    <td>${c.phone}</td>
-                                    <td>${c.village || 'N/A'}</td>
-                                    <td>
-                                        <div class="btn-group">
-                                            <button class="btn-small" onclick="viewClientDetails(${c.id})">View</button>
-                                            <button class="btn-small" onclick="editClient(${c.id})">Edit</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                            ${branchClients.length === 0 ? '<tr><td colspan="5" class="text-center">No clients registered yet</td></tr>' : ''}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        function registerClient(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('clientName').value;
-            const dob = document.getElementById('clientDob').value;
-            const accountNumber = generateAccountNumber(name, dob);
-            
-            const client = {
-                id: Date.now(),
-                account_number: accountNumber,
-                name: name,
-                phone: document.getElementById('clientPhone').value,
-                email: document.getElementById('clientEmail').value,
-                id_type: document.getElementById('clientIdType').value,
-                id_number: document.getElementById('clientIdNumber').value,
-                date_of_birth: dob,
-                village: document.getElementById('clientVillage').value,
-                branch_id: currentBranch.id,
-                created_at: new Date().toISOString()
-            };
-            
-            clients.push(client);
-            saveToLocalStorage();
-            showNotification(`Client registered. Account: ${accountNumber}`);
-            loadClients();
-        }
-
-        function viewClientDetails(clientId) {
-            const client = clients.find(c => c.id === clientId);
-            if (!client) return;
-
-            const clientLoans = loanApplications.filter(l => l.client_id === clientId);
-            const clientPayments = payments.filter(p => p.client_id === clientId);
-
-            let details = `
-                <h3>${client.name}</h3>
-                <p><strong>Account:</strong> ${client.account_number}</p>
-                <p><strong>Phone:</strong> ${client.phone}</p>
-                <p><strong>Email:</strong> ${client.email || 'N/A'}</p>
-                <p><strong>ID Type:</strong> ${client.id_type || 'N/A'}</p>
-                <p><strong>ID Number:</strong> ${client.id_number || 'N/A'}</p>
-                <p><strong>Village:</strong> ${client.village || 'N/A'}</p>
-                <p><strong>Registered:</strong> ${formatDate(client.created_at)}</p>
-                
-                <h4 style="margin: 20px 0 10px;">Loan History</h4>
-            `;
-
-            if (clientLoans.length === 0) {
-                details += '<p>No loans yet</p>';
-            } else {
-                clientLoans.forEach(loan => {
-                    details += `
-                        <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
-                            <div class="flex-between">
-                                <strong>${loan.loan_number || 'N/A'}</strong>
-                                <span class="status-badge status-${loan.status}">${loan.status}</span>
-                            </div>
-                            <p><strong>Amount:</strong> ${formatCurrency(loan.amount)}</p>
-                            <p><strong>Balance:</strong> ${formatCurrency(loan.balance || loan.amount)}</p>
-                        </div>
-                    `;
-                });
-            }
-
-            document.getElementById('clientDetails').innerHTML = details;
-            document.getElementById('clientModal').style.display = 'block';
-        }
-
-        function editClient(clientId) {
-            const client = clients.find(c => c.id === clientId);
-            if (!client) return;
-
-            document.getElementById('clientDetails').innerHTML = `
-                <h3>Edit Client - ${client.name}</h3>
-                <form onsubmit="updateClient(event, ${clientId})">
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input type="text" id="editName" value="${client.name}" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Phone</label>
-                        <input type="tel" id="editPhone" value="${client.phone}" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="editEmail" value="${client.email || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>ID Type</label>
-                        <select id="editIdType">
-                            ${ID_TYPES.map(type => 
-                                `<option value="${type}" ${type === client.id_type ? 'selected' : ''}>${type.replace('_', ' ').toUpperCase()}</option>`
-                            ).join('')}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>ID Number</label>
-                        <input type="text" id="editIdNumber" value="${client.id_number || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Village</label>
-                        <input type="text" id="editVillage" value="${client.village || ''}">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Update Client</button>
-                </form>
-            `;
-            document.getElementById('clientModal').style.display = 'block';
-        }
-
-        function updateClient(event, clientId) {
-            event.preventDefault();
-            
-            const client = clients.find(c => c.id === clientId);
-            if (client) {
-                client.name = document.getElementById('editName').value;
-                client.phone = document.getElementById('editPhone').value;
-                client.email = document.getElementById('editEmail').value;
-                client.id_type = document.getElementById('editIdType').value;
-                client.id_number = document.getElementById('editIdNumber').value;
-                client.village = document.getElementById('editVillage').value;
-                
-                saveToLocalStorage();
-                showNotification('Client updated successfully');
-                closeModal('clientModal');
-                loadClients();
-            }
-        }
-
-        // ==================== PAYMENT FUNCTIONS ====================
-        function showPaymentModal(scheduleId) {
-            const schedule = paymentSchedules.find(s => s.id === scheduleId);
-            if (!schedule) return;
-
-            const daysOverdue = schedule.status === 'pending' && new Date(schedule.due_date) < new Date() ?
-                Math.floor((new Date() - new Date(schedule.due_date)) / (1000*60*60*24)) : 0;
-            const penalty = schedule.expected_amount * 0.02 * daysOverdue;
-            const suggestedAmount = schedule.expected_amount + penalty;
-
-            document.getElementById('paymentDetails').innerHTML = `
-                <h3 style="margin-bottom: 20px;">Record Payment for ${schedule.client_name}</h3>
-                
-                <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 15px 0;">
-                    <p><strong>Amount Due:</strong> ${formatCurrency(schedule.expected_amount)}</p>
-                    ${daysOverdue > 0 ? `
-                        <p><strong>Penalty (${daysOverdue} days @ 2%):</strong> ${formatCurrency(penalty)}</p>
-                        <p><strong>Total Due:</strong> ${formatCurrency(suggestedAmount)}</p>
-                    ` : ''}
-                </div>
-
-                <div class="form-group">
-                    <label>Payment Amount (UGX) - You can adjust this amount</label>
-                    <input type="number" id="paymentAmount" value="${suggestedAmount}" min="0" step="1000" style="width: 100%; padding: 12px;">
-                </div>
-
-                <div class="form-group">
-                    <label>Payment Method</label>
-                    <select id="paymentMethod" style="width: 100%; padding: 12px;">
-                        <option value="cash">Cash</option>
-                        <option value="mpesa">Mobile Money</option>
-                        <option value="bank">Bank Transfer</option>
-                    </select>
-                </div>
-
-                <div class="btn-group" style="justify-content: space-between; margin-top: 20px;">
-                    <button class="btn btn-success" onclick="processPayment(${schedule.id})">Confirm Payment</button>
-                    <button class="btn btn-danger" onclick="closeModal('paymentModal')">Cancel</button>
-                </div>
-            `;
-            document.getElementById('paymentModal').style.display = 'block';
-        }
-
-        function processPayment(scheduleId) {
-            const schedule = paymentSchedules.find(s => s.id === scheduleId);
-            if (!schedule) return;
-
-            const amount = parseFloat(document.getElementById('paymentAmount').value);
-            const method = document.getElementById('paymentMethod').value;
-
-            if (!amount || amount <= 0) {
-                showNotification('Please enter a valid amount', 'error');
-                return;
-            }
-
-            schedule.status = 'paid';
-            schedule.paid_amount = amount;
-            
-            payments.push({
-                id: Date.now(),
-                schedule_id: scheduleId,
-                loan_id: schedule.loan_id,
-                client_id: schedule.client_id,
-                client_name: schedule.client_name,
-                amount: amount,
-                payment_date: new Date().toISOString().split('T')[0],
-                method: method,
-                branch_id: currentBranch.id
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
             });
-
-            const loan = loanApplications.find(l => l.id === schedule.loan_id);
-            if (loan) {
-                loan.balance = (loan.balance || loan.total_amount) - amount;
-            }
-
-            const branch = branches.find(b => b.id === currentBranch.id);
-            branch.cashBalance += amount;
-
-            saveToLocalStorage();
-            closeModal('paymentModal');
-            showNotification('Payment recorded');
-            
-            if (currentTab === 'dashboard') {
-                loadDashboard();
-            } else {
-                loadSchedule();
-            }
-        }
-
-        // ==================== SCHEDULE ====================
-        function loadSchedule() {
-            const schedules = paymentSchedules
-                .filter(s => s.branch_id === currentBranch.id && s.status === 'pending')
-                .sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Payment Schedule</h1>
-                        <p>Upcoming payments</p>
-                    </div>
-                </div>
-
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Due Date</th>
-                                <th>Day</th>
-                                <th>Client</th>
-                                <th>Amount</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${schedules.map(s => `
-                                <tr>
-                                    <td>${formatDate(s.due_date)}</td>
-                                    <td>${s.due_day}</td>
-                                    <td>${s.client_name}</td>
-                                    <td>${formatCurrency(s.expected_amount)}</td>
-                                    <td>
-                                        <button class="btn-small btn-success" onclick="showPaymentModal(${s.id})">Pay</button>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                            ${schedules.length === 0 ? '<tr><td colspan="5" class="text-center">No pending payments</td></tr>' : ''}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        // ==================== RECONCILIATION ====================
-        function loadReconciliation() {
-            const totalDisbursed = loanApplications
-                .filter(l => l.branch_id === currentBranch.id && l.status === 'approved')
-                .reduce((sum, l) => sum + l.amount, 0);
-            
-            const totalCollected = payments
-                .filter(p => p.branch_id === currentBranch.id)
-                .reduce((sum, p) => sum + p.amount, 0);
-
-            const totalExpenses = expenses
-                .filter(e => e.branch_id === currentBranch.id)
-                .reduce((sum, e) => sum + e.amount, 0);
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Reconciliation</h1>
-                        <p>${currentBranch.name}</p>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <div class="card">
-                        <h3>Balance</h3>
-                        <div class="card-value">${formatCurrency(currentBranch.cashBalance || 0)}</div>
-                    </div>
-                    <div class="card">
-                        <h3>Disbursed</h3>
-                        <div class="card-value">${formatCurrency(totalDisbursed)}</div>
-                    </div>
-                    <div class="card">
-                        <h3>Collected</h3>
-                        <div class="card-value">${formatCurrency(totalCollected)}</div>
-                    </div>
-                    <div class="card">
-                        <h3>Expenses</h3>
-                        <div class="card-value">${formatCurrency(totalExpenses)}</div>
-                    </div>
-                </div>
-
-                ${currentUser.role === 'admin' ? `
-                    <div class="form-container">
-                        <button class="btn btn-success" onclick="allocateFunds()">Add Funds to Branch</button>
-                    </div>
-                ` : ''}
-            `;
-        }
-
-        function allocateFunds() {
-            const amount = prompt('Enter amount to allocate:');
-            if (amount) {
-                currentBranch.cashBalance += parseFloat(amount);
-                saveToLocalStorage();
-                showNotification('Funds allocated');
-                loadReconciliation();
-            }
-        }
-
-        // ==================== FUND TRANSFER ====================
-        function loadFundTransfer() {
-            if (currentUser.role !== 'admin') {
-                switchTab('dashboard');
-                return;
-            }
-
-            const otherBranches = branches.filter(b => b.id !== currentBranch.id);
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Fund Transfer</h1>
-                        <p>Move money between branches</p>
-                    </div>
-                </div>
-
-                <div class="transfer-card" style="background: linear-gradient(135deg, var(--info) 0%, #1976D2 100%); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
-                    <h3>Current Branch: ${currentBranch.name}</h3>
-                    <div style="font-size: 2em; font-weight: bold; margin-top: 10px;">${formatCurrency(currentBranch.cashBalance || 0)}</div>
-                </div>
-
-                <div class="form-container">
-                    <h3 style="margin-bottom: 20px;">Transfer Funds</h3>
-                    <form onsubmit="transferFunds(event)">
-                        <div class="form-group">
-                            <label>From Branch</label>
-                            <select id="fromBranch" required class="form-control">
-                                <option value="${currentBranch.id}">${currentBranch.name}</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>To Branch</label>
-                            <select id="toBranch" required class="form-control">
-                                ${otherBranches.map(b => 
-                                    `<option value="${b.id}">${b.name} (${formatCurrency(b.cashBalance || 0)})</option>`
-                                ).join('')}
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Amount (UGX)</label>
-                            <input type="number" id="transferAmount" required min="1000" max="${currentBranch.cashBalance || 0}">
-                        </div>
-                        <div class="form-group">
-                            <label>Reason</label>
-                            <input type="text" id="transferReason" placeholder="e.g., Rebalancing, Urgent need">
-                        </div>
-                        <button type="submit" class="btn btn-primary">Transfer Funds</button>
-                    </form>
-                </div>
-            `;
-        }
-
-        function transferFunds(event) {
-            event.preventDefault();
-
-            const fromBranchId = parseInt(document.getElementById('fromBranch').value);
-            const toBranchId = parseInt(document.getElementById('toBranch').value);
-            const amount = parseFloat(document.getElementById('transferAmount').value);
-            const reason = document.getElementById('transferReason').value;
-
-            if (fromBranchId === toBranchId) {
-                showNotification('Cannot transfer to the same branch', 'error');
-                return;
-            }
-
-            const fromBranch = branches.find(b => b.id === fromBranchId);
-            const toBranch = branches.find(b => b.id === toBranchId);
-
-            if (fromBranch.cashBalance < amount) {
-                showNotification('Insufficient funds', 'error');
-                return;
-            }
-
-            fromBranch.cashBalance -= amount;
-            toBranch.cashBalance += amount;
-
-            fundTransfers.push({
-                id: Date.now(),
-                from_branch: fromBranch.name,
-                to_branch: toBranch.name,
-                amount: amount,
-                reason: reason,
-                date: new Date().toISOString(),
-                transferred_by: currentUser.name
+        });
+        
+        // Initialize carousels
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enable carousel auto-cycling
+            var carousels = document.querySelectorAll('.carousel');
+            carousels.forEach(function(carousel) {
+                new bootstrap.Carousel(carousel, {
+                    interval: 5000,
+                    ride: 'carousel'
+                });
             });
-
-            saveToLocalStorage();
-            showNotification('Funds transferred successfully');
-            loadFundTransfer();
-        }
-
-        // ==================== EXPENSES ====================
-        function loadExpenses() {
-            const branchExpenses = expenses.filter(e => e.branch_id === currentBranch.id);
-            const totalExpenses = branchExpenses.reduce((sum, e) => sum + e.amount, 0);
-
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Expenses</h1>
-                        <p>Branch costs</p>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <div class="card">
-                        <h3>Total Expenses</h3>
-                        <div class="card-value">${formatCurrency(totalExpenses)}</div>
-                    </div>
-                    <div class="card">
-                        <h3>This Month</h3>
-                        <div class="card-value">${formatCurrency(branchExpenses
-                            .filter(e => new Date(e.date).getMonth() === new Date().getMonth())
-                            .reduce((sum, e) => sum + e.amount, 0))}</div>
-                    </div>
-                </div>
-
-                <div class="form-container">
-                    <h3 style="margin-bottom: 20px;">Add Expense</h3>
-                    <form onsubmit="addExpense(event)">
-                        <div class="form-group">
-                            <label>Category</label>
-                            <select id="expenseCategory" onchange="toggleOtherExpense()">
-                                <option value="salary">Salary</option>
-                                <option value="rent">Rent</option>
-                                <option value="utilities">Utilities</option>
-                                <option value="transport">Transport</option>
-                                <option value="airtime">Airtime</option>
-                                <option value="breakfast">Breakfast</option>
-                                <option value="stationery">Stationery</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        
-                        <div id="otherExpenseDiv" style="display: none;" class="form-group">
-                            <label>Specify Expense Type</label>
-                            <input type="text" id="otherExpense" placeholder="e.g., Repairs, Marketing...">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Amount (UGX)</label>
-                            <input type="number" id="expenseAmount" required min="1000">
-                        </div>
-                        <div class="form-group">
-                            <label>Description</label>
-                            <input type="text" id="expenseDesc" placeholder="Details about expense">
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Expense</button>
-                    </form>
-                </div>
-            `;
-        }
-
-        function toggleOtherExpense() {
-            const category = document.getElementById('expenseCategory').value;
-            document.getElementById('otherExpenseDiv').style.display = 
-                category === 'other' ? 'block' : 'none';
-        }
-
-        function addExpense(event) {
-            event.preventDefault();
             
-            let category = document.getElementById('expenseCategory').value;
-            if (category === 'other') {
-                category = document.getElementById('otherExpense').value || 'Other';
-            }
-            
-            const expense = {
-                id: Date.now(),
-                branch_id: currentBranch.id,
-                category: category,
-                amount: parseFloat(document.getElementById('expenseAmount').value),
-                description: document.getElementById('expenseDesc').value,
-                date: new Date().toISOString().split('T')[0],
-                recorded_by: currentUser.name
-            };
-            
-            expenses.push(expense);
-            currentBranch.cashBalance -= expense.amount;
-            
-            saveToLocalStorage();
-            showNotification('Expense recorded');
-            loadExpenses();
+            // Make carousel images clickable for zoom
+            var carouselImages = document.querySelectorAll('.carousel-item img');
+            carouselImages.forEach(function(img) {
+                img.addEventListener('click', function() {
+                    showImage(this.src);
+                    var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+                    modal.show();
+                });
+            });
+        });
+        
+        // Show image in modal
+        function showImage(src) {
+            document.getElementById('modalImage').src = src;
         }
-
-        // ==================== REPORTS ====================
-        function loadReports() {
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Reports</h1>
-                        <p>${currentBranch.name}</p>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <div class="card" onclick="generateReport('daily')">
-                        <h3>Daily</h3>
-                        <div class="card-value">📊</div>
-                    </div>
-                    <div class="card" onclick="generateReport('weekly')">
-                        <h3>Weekly</h3>
-                        <div class="card-value">📈</div>
-                    </div>
-                    <div class="card" onclick="generateReport('monthly')">
-                        <h3>Monthly</h3>
-                        <div class="card-value">📉</div>
-                    </div>
-                </div>
-
-                <div id="reportContent" class="table-container" style="display: none;"></div>
-            `;
+        
+        // This function would load all images from the images folder in a real implementation
+        // For demonstration, we're using static image paths
+        function loadGalleryImages() {
+            // In a real implementation, you would fetch images from the server
+            // For example using AJAX to get a list of images from the 'images' folder
+            console.log("Loading gallery images...");
+            // This would be replaced with actual image loading code
         }
+        
+        // Load gallery images when the page loads
+        window.onload = loadGalleryImages;
+    </script>
 
-        function generateReport(type) {
-            const reportData = payments.filter(p => p.branch_id === currentBranch.id);
-            const total = reportData.reduce((sum, p) => sum + p.amount, 0);
-            
-            document.getElementById('reportContent').style.display = 'block';
-            document.getElementById('reportContent').innerHTML = `
-                <h3>${type.charAt(0).toUpperCase() + type.slice(1)} Report</h3>
-                <p>Total Collected: ${formatCurrency(total)}</p>
-                <p>Transactions: ${reportData.length}</p>
-            `;
-        }
+    <script type="text/javascript">
+        
+        function generateQRCode() {
+    // Get current website URL
+    const websiteUrl = window.location.href.split('#')[0]; // Remove anchor if present
+    
+    // Create QR code
+    new QRCode(document.getElementById("qrcode"), {
+        text: websiteUrl,
+        width: 120,
+        height: 120,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
 
-        // ==================== WHATSAPP ====================
-        function loadWhatsApp() {
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>WhatsApp Center</h1>
-                        <p>Send payment reminders</p>
-                    </div>
-                </div>
+// Call the function when page loads
+window.addEventListener('load', generateQRCode);
 
-                <div class="form-container">
-                    <h3 style="margin-bottom: 15px;">Send Message</h3>
-                    <form onsubmit="sendWhatsAppMessage(event)">
-                        <div class="form-group">
-                            <label>Phone Number</label>
-                            <input type="tel" id="whatsappPhone" required placeholder="0772123456">
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea id="whatsappMessage" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-whatsapp">Send via WhatsApp</button>
-                    </form>
-                </div>
-            `;
-        }
 
-        function sendWhatsAppMessage(event) {
-            event.preventDefault();
-            const phone = document.getElementById('whatsappPhone').value;
-            const message = document.getElementById('whatsappMessage').value;
-            
-            const formattedPhone = formatPhone(phone);
-            window.open(`https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`, '_blank');
-            showNotification('WhatsApp opened');
-        }
+    </script>
 
-        // ==================== PAYMENTS ====================
-        function loadPayments() {
-            const recentPayments = payments
-                .filter(p => p.branch_id === currentBranch.id)
-                .sort((a, b) => new Date(b.payment_date) - new Date(a.payment_date))
-                .slice(0, 20);
+    <script >
+        
+        document.addEventListener('DOMContentLoaded', function() {
+  const floatingImage = document.getElementById('floating-image');
+  let isDragging = false;
+  let offsetX, offsetY;
 
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Payments</h1>
-                        <p>Recent transactions</p>
-                    </div>
-                </div>
+  // Mouse down event - start dragging
+  floatingImage.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    offsetX = e.clientX - floatingImage.getBoundingClientRect().left;
+    offsetY = e.clientY - floatingImage.getBoundingClientRect().top;
+    floatingImage.style.cursor = 'grabbing';
+  });
 
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Client</th>
-                                <th>Amount</th>
-                                <th>Method</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${recentPayments.map(p => `
-                                <tr>
-                                    <td>${formatDate(p.payment_date)}</td>
-                                    <td>${p.client_name}</td>
-                                    <td>${formatCurrency(p.amount)}</td>
-                                    <td>${p.method || 'cash'}</td>
-                                </tr>
-                            `).join('')}
-                            ${recentPayments.length === 0 ? '<tr><td colspan="4" class="text-center">No payments recorded</td></tr>' : ''}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
+  // Mouse move event - handle dragging
+  document.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    
+    floatingImage.style.left = (e.clientX - offsetX) + 'px';
+    floatingImage.style.bottom = 'auto';
+    floatingImage.style.top = (e.clientY - offsetY) + 'px';
+  });
 
-        // ==================== ADMIN ====================
-        function loadAdmin() {
-            if (currentUser.role !== 'admin') {
-                switchTab('dashboard');
-                return;
-            }
+  // Mouse up event - stop dragging
+  document.addEventListener('mouseup', function() {
+    isDragging = false;
+    floatingImage.style.cursor = 'move';
+    
+    // Snap back to bottom if near bottom edge
+    const rect = floatingImage.getBoundingClientRect();
+    if (window.innerHeight - rect.bottom > rect.height/2) {
+      floatingImage.style.top = 'auto';
+      floatingImage.style.bottom = '20px';
+    }
+  });
 
-            document.getElementById('mainContent').innerHTML = `
-                <div class="top-bar">
-                    <div class="page-title">
-                        <h1>Admin Panel</h1>
-                        <p>User management</p>
-                    </div>
-                </div>
+  // Touch support for mobile devices
+  floatingImage.addEventListener('touchstart', function(e) {
+    isDragging = true;
+    offsetX = e.touches[0].clientX - floatingImage.getBoundingClientRect().left;
+    offsetY = e.touches[0].clientY - floatingImage.getBoundingClientRect().top;
+  }, {passive: true});
 
-                <div class="table-container">
-                    <h3 style="margin-bottom: 15px;">Users</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Username</th>
-                                <th>Name</th>
-                                <th>Role</th>
-                                <th>Branch</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${users.map(u => `
-                                <tr>
-                                    <td>${u.username}</td>
-                                    <td>${u.name}</td>
-                                    <td>${u.role}</td>
-                                    <td>${u.branchId ? branches.find(b => b.id === u.branchId)?.name : 'All'}</td>
-                                    <td><span class="status-badge status-${u.status}">${u.status}</span></td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
+  document.addEventListener('touchmove', function(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    floatingImage.style.left = (e.touches[0].clientX - offsetX) + 'px';
+    floatingImage.style.bottom = 'auto';
+    floatingImage.style.top = (e.touches[0].clientY - offsetY) + 'px';
+  }, {passive: false});
 
-        // Initialize when page loads
-        window.onload = function() {
-            init();
-        };
+  document.addEventListener('touchend', function() {
+    isDragging = false;
+    const rect = floatingImage.getBoundingClientRect();
+    if (window.innerHeight - rect.bottom > rect.height/2) {
+      floatingImage.style.top = 'auto';
+      floatingImage.style.bottom = '20px';
+    }
+  });
+});
+
     </script>
 </body>
 </html>
